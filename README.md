@@ -31,6 +31,20 @@ SkylandersNX documents an unofficial native Nintendo Switch port of the Xbox 360
 
 Performance, graphical accuracy, stability, and full campaign progression remain under development.
 
+## Gameplay Showcase
+
+### M66 — First Playable Character
+
+The first successful demonstration of playable Level 1 gameplay
+on physical Nintendo Switch hardware.
+
+Stealth Elf is recognized through the software Portal of Power,
+with functional movement, combat, audio, and achievement unlocks.
+
+Lighting, shadows, and performance remain under development.
+
+[Watch the first playable gameplay demonstration](https://drive.google.com/file/d/1LTQyBs0L3jQDep2NEzmyzbf35_92w2wf/view?usp=drivesdk)
+
 ## Documentation
 
 - [Changelog](CHANGELOG.md)
