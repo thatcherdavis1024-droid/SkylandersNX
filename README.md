@@ -35,8 +35,8 @@ Performance, graphical accuracy, stability, and full campaign progression remain
 
 - [Changelog](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
-- [Known issues](docs/known-issues.md)
-- [Development history](docs/development-history.md)
+- [Known issues](known-issues.md)
+- [Development history](development-history.md)
 
 ## Upstream credits
 
