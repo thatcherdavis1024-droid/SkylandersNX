@@ -2,7 +2,7 @@
 
 ## Development Approach
 
-SkylandersNX is developed with substantial AI assistance through ChatGPT and Codex. Project direction, physical hardware testing, regression testing, and milestone validation are performed by the maintainer.
+SkylandersNX is developed with substantial AI assistance through ChatGPT and Codex. Project direction, physical hardware testing, regression testing, and milestone validation are performed by me.
 
 Experimental changes are evaluated against previously verified builds, with unsuccessful attempts documented alongside successful milestones.
 
