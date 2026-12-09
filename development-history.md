@@ -56,6 +56,4 @@ Opening cinematics have been manually verified on the native Vulkan renderer. Sc
 
 A manual native gameplay pass and the required upstream checks are still outstanding. No ReNUT Nintendo Switch integration or hardware milestone has been claimed. The original M66 demonstration remains the verified physical-hardware proof of concept.
 
-## Maintainer and development process
 
-AgentTable established the project direction, configured development environments, conducted manual gameplay and physical hardware tests, collected regression evidence and coordinated the transition to the upstream ReNUT methodology. Implementation, debugging and technical review are substantially AI-assisted, using ChatGPT, Codex and DeepSeek. Upstream developers retain credit for their respective projects; see the [README](README.md).
