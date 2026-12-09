@@ -1,6 +1,6 @@
 # SkylandersNX
 
-An unofficial project to bring the Xbox 360 version of *Skylanders: Spyro’s Adventure* to Nintendo Switch through native recompilation. Maintained by AgentTable.
+An unofficial project to bring the Xbox 360 version of *Skylanders: Spyro’s Adventure* to Nintendo Switch through native recompilation.
 
 **Current development: ReNUT Ultimate — Windows validation.** The original Dante’s Inferno-derived Switch implementation is preserved as a historical proof of concept. Active development has restarted from a clean ReNUT foundation.
 
