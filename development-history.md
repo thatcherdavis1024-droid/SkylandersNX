@@ -1,59 +1,57 @@
 # Development history
 
-Hardware observations come from physical Switch tests. Host validation refers to work checked on a development PC. The early milestone record has gaps, so those milestones are summarized in ranges.
+This is the history of my attempts to bring Skylanders to Switch. The early milestones are grouped because the original record has gaps. Windows testing and physical Switch testing are separate milestones.
 
-## Era 1 — Original Dante-derived Switch port
+## Era 1 — My original Dante-derived Switch port
 
 ### M1–M26 · Runtime and boot
 
-Early work brought the recompiled game to the Switch runtime. It progressed through guest memory setup, executable loading and early audio and graphics bring-up. Shader translation and native compilation were also tested on the host.
+I brought the recompiled game to the Switch runtime, working through guest memory setup, executable loading, audio and early graphics. Shader translation and native compilation were tested on the development PC.
 
 ### M27–M41 · Native graphics and interaction
 
-The native renderer progressed from first presentation to interactive menus and visible 3D scenes. Cutscene, text and portal prompt rendering became testable before a reliable path into playable Level 1 was established.
+The renderer progressed from first presentation to interactive menus and visible 3D scenes. Cutscenes, text and portal prompts became testable before reliable playable Level 1 gameplay.
 
 ### M42–M59 · Rendering baseline
 
-Render-target and compositing investigations improved texture sampling, visible geometry and lighting. M57 established a working unshadowed lighting pass after shader packaging was corrected. In M58, a stencil workaround limited to that pass produced a visible lighting improvement. M59 attempted additional lighting variants and regressed textures. M58 was restored and later used as the graphics baseline for playable hardware testing.
+Render-target and compositing work improved texture sampling, geometry and lighting. M57 established an unshadowed lighting pass after shader packaging was corrected. M58 used a scoped stencil workaround to improve visible lighting. M59 regressed textures while attempting more lighting variants, so I restored M58 and used it for subsequent hardware testing.
 
 ### M60–M65 · Stencil investigation
 
-M60 hardware diagnostics showed that two guest texture interpretations used the same native depth view. M61 and M62 examined how that could change stencil values and demonstrated possible consequences on the host. M63 hardware testing verified stencil-byte readback on a scratch image. That did not validate the live scene’s stencil contents.
-
-M64 bound a narrow correction on hardware. The tested scene looked unchanged when comparing corrected and uncorrected inputs with stencil enforced. M65 attempted live stencil measurements at several draw boundaries. The surviving logs provide no verified measurements and the milestone remains inconclusive.
+M60 diagnostics showed two guest texture interpretations sharing a native depth view. M61 and M62 modeled possible stencil effects. M63 verified scratch stencil-byte readback, but not live scene stencil contents. M64 bound a narrow correction on hardware without visible improvement with stencil enforced. M65 was inconclusive; surviving logs contained faults and no completed stencil captures.
 
 ### M66–M67 · First playable hardware milestone
 
-M66 reused the existing software portal backend to place a single virtual figure without a selection menu. With Stealth Elf recognized, players could control the character in Level 1 and unlock achievements. The portal scene and story scroll rendering remained incomplete. Testing reached the Ruins transition and stopped at a game error.
+I finally played Level 1 on my Switch using Stealth Elf through the software portal. Controls worked and achievements unlocked. The portal scene and story scrolls remained incomplete, and the game stopped at the Ruins transition.
 
-M67 preserved the playable configuration. Hardware logs confirmed the portal activity and M58 stencil workaround. They also recorded sustained low frame rates and a memory allocation failure at the transition. The PC achievement interface and the runtime’s persistence support were reviewed for possible reuse on Switch.
+M67 preserved that build. The hardware logs recorded low frame rates and a memory allocation failure before the transition crash. I also reviewed the PC achievement interface and persistence support for future Switch work.
 
 ### M68 · Isolated lighting experiment
 
-M68 built and validated one optional lighting pair on the host while keeping the baseline shader package and its indices intact. The controlled approach followed M59’s texture regression with broader shader changes.
-
-Both supplied Switch logs recorded the optional pair as disabled, including the run intended to enable it. The baseline portal and lighting draw were still exercised. The reported highlight and cutscene changes remain observations without a verified connection to the new pair.
+An optional lighting pair was built separately while preserving the baseline shader package. Both hardware test logs recorded it as disabled, so I can't attribute the reported visual or performance differences to the experiment.
 
 ## Era 2 — Attempted ReNUT migration (R1–R44)
 
-An intermediate migration attempted to connect the existing low-level GPU command path to ReNUT. The hybrid approach increased integration complexity and did not reach recognizable native game imagery. This direction was discontinued. Its technical experiments are not the foundation of the active port.
+I tried connecting the old low-level graphics command path to ReNUT. It added complexity without getting recognizable native game imagery. I decided to stop that approach rather than keep building on it.
 
 ## Era 3 — Fresh ReNUT Ultimate port
 
-### December 2026 · Windows reference and native rendering
+### December 9, 2026 — Native Vulkan bring-up
 
-Development restarted independently from the upstream ReNUT Ultimate base, following [ChanseyIsTheBest’s original porting guide](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md). A working Windows emulated-GPU reference allowed manual completion of Level 1 and progression to the Ruins, including software portal recognition and achievement unlocks.
+After ChanseyIsTheBest recommended ReNUT, I started again from the clean upstream foundation using [the original porting guide](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md). The first goal was a playable Windows reference with an emulated Xbox 360 GPU, followed by native Vulkan rendering.
 
-Early native Vulkan runs exposed incorrect Direct3D function mappings, guest device state, shader registration and presentation behavior. These were investigated against original function semantics and the working reference. RenderDoc frame inspection and gated diagnostics helped distinguish geometry, shader and render-target defects.
+I completed Level 1 in the emulated reference and reached the Ruins. Native Vulkan initially had a black framebuffer, distorted geometry and missing textures. Fixing function mappings, shader registration, vertex declarations, immediate-mode allocation and indexed draws eventually restored recognizable menus and environments. Restoring the original color and depth clears eliminated severe white clipping.
 
-Immediate-mode allocation and post-fill submission were corrected. The renderer recovered the active guest vertex declaration instead of relying on stale FVF state, and an indexed draw that had been misinterpreted as non-indexed was corrected. The title screen progressed from a black framebuffer through distorted geometry to recognizable menus and logo artwork without the large stretched triangles.
+Native gameplay later exposed missing compiled material-state submission, which prevented important lighting passes from contributing. Correcting the original state handling restored world lighting. Further work addressed specular lighting, terrain seams and a deferred index-buffer header lifetime problem. Earlier native gameplay reached Level 2.
 
-The original Clear/ClearF functions were identified and their generated calls routed through the intended hooks. Restoring guest color and depth initialization eliminated the severe white clipping in the tested island scene without artificial exposure adjustments.
+### December 10, 2026 — Shadows, audio and the Windows baseline
 
-### Current evidence boundary — December 9, 2026
+The missing shadows turned out to depend on the game's CPU-side tile classification. The native renderer needed to copy the packed scene-depth resolve back into guest memory before that work ran. With that dependency restored, all three tested shadowed lighting passes wrote pixels and shadows became visible during gameplay.
 
-Opening cinematics have been manually verified on the native Vulkan renderer. Scripted native tests show recognizable title screens, Spyro, terrain and portal scenery, with major rendering defects corrected. Portal beam intensity, menu transparency and title animation defects remain open, as do intermittent guest access violations associated with capture runs.
+Audio was also validated during ordinary gameplay. The shadow-corrected runtime passed a 610-second endurance test at about 30 FPS, along with the prescribed technical validation checks and conservative numerical settings. Full final-runtime cross-level coverage was still missing.
 
-A manual native gameplay pass and the required upstream checks are still outstanding. No ReNUT Nintendo Switch integration or hardware milestone has been claimed. The original M66 demonstration remains the verified physical-hardware proof of concept.
+When I compared the game with original Xbox 360 gameplay videos, the colors still felt a little washed out. A matched Xenos comparison confirmed that the native output was brighter on several surfaces. The investigation found that the renderer skipped the guest gamma ramp by default and that a swap counter was corrupting an entry in the ramp. Fixing the counter restored exact agreement with the Xenos table. Applying the game's original ramp brought the colors and contrast closer to the reference.
 
+The gamma-enabled build passed a separate 195-second regression, and I'm now happy with the visuals in my manual test. There are still small measured differences and a rare material warning, so I am not claiming pixel-perfect retail accuracy or complete campaign coverage.
 
+The new ReNUT version is still a Windows build. My original M66 footage remains the verified physical Switch gameplay milestone. Next is final manual progression testing, followed by upstream integration and the native Switch backend.

@@ -1,34 +1,33 @@
 # Known issues
 
-## Active ReNUT implementation — Windows
+## Current ReNUT version (Windows)
 
-| Issue | Observed behavior | Status |
-| --- | --- | --- |
-| Portal beam effects | Additive portal beam mesh saturates over a larger area than the reference in a tested scene. | Comparing equivalent shader inputs, state and output. |
-| Menu transparency | Some button icons have square backgrounds; dark rectangular backgrounds appear around certain menu artwork. | Owner-observed; exact alpha/blend cause unverified. |
-| Title-screen animations | Owner reports incorrect animations. | Requires equivalent-scene comparison; cause unverified. |
-| Capture-sensitive guest faults | Some native RenderDoc capture runs encounter guest read access violations; ordinary scripted runs have also succeeded. | Open runtime stability issue; not proven harmless or exclusive to capture. |
-| Debugging-tool stability | External emulated-Vulkan capture triggering has caused RenderDoc crashes. Native in-app capture has succeeded. | Known failing external method avoided; distinct from guest faults. |
-| Rendering coverage | Severe overexposure and major geometry corruption corrected in tested scenes. Full lighting, shadow, effects and animation accuracy are not established. | Broader visual validation pending. |
-| Gameplay and platform coverage | Manual native Vulkan gameplay and required upstream validation are incomplete. | ReNUT Switch integration has not begun. |
+The game looks right to me in the scenes I've played on the gamma-enabled build. These are the things that still need verification:
 
-### Coverage limits
+| Issue | Current status |
+| --- | --- |
+| Final-runtime chapter progression | Earlier native gameplay reached Level 2. The final gamma-enabled build still needs a complete Shattered Island/Ruins/next-chapter transition test and save/reload check. |
+| Rare material-state rejection | A guarded compiled-material submission was rejected in two test processes. The game continued, but the packet and effect on the next draw have not been captured. A gated diagnostic is ready; the warning is not confirmed harmless. |
+| Exact retail color and shadow fidelity | The corrected guest gamma ramp matches the Xenos table and improves the tested scenes. Small residual brightness differences remain. The capture chain of retail gameplay videos is unknown. |
+| Instrumented capture stability | Some combined or RenderDoc-instrumented runs have lost the Vulkan device. Normal tests have succeeded. The exact cause remains unverified. |
+| Campaign and feature coverage | Later chapters, full achievement and figure persistence, multiplayer and other untested mechanics still need broader testing. The virtual figure selection UI and physical USB portal are not implemented features. |
+| Switch integration and performance | The new ReNUT version has not yet been built and validated on physical Switch hardware. Windows frame times do not establish Switch performance. |
 
-The working Windows emulated-GPU reference verifies Level 1 progression, portal recognition and achievement unlocks. Native Vulkan opening cinematics are manually verified; recent 3D rendering results come from scripted tests. Full campaign, save and achievement persistence, and final performance remain unverified. The shader variant predictor has not yet been applied.
+### Windows stability evidence
 
-## Historical issues — Dante-derived M66/M68 (archived)
+The preserved shadow-corrected baseline completed 610 seconds of gameplay testing at about 30 FPS with no crash, guest access violation or device loss. The subsequent gamma-enabled regression lasted 195 seconds. The earlier deferred index-buffer header fault was corrected; this does not prove the absence of all future lifetime defects. The test results apply to those specific workloads, not the full campaign.
 
-The following issues refer to the original physical Switch build. They are preserved for historical accuracy; they are not confirmed defects of the fresh ReNUT implementation. The statuses below describe the legacy development period.
+## Original Dante-derived M66/M68 (archived)
 
-| Issue | Observed behavior | Status |
-| --- | --- | --- |
-| Ruins transition | The first playable hardware run reached the transition, then encountered a game error after a memory allocation failure. | Progression blocker. The cause of the allocation failure remains open. |
-| Low gameplay performance | Physical Switch testing showed sustained low frame rates in Level 1. | GPU work, copies and synchronization were under investigation. The effect of the M68 lighting pair is unmeasured. |
-| Missing portal scene | The prompt text appears while the associated scene is missing. The virtual figure still allowed entry into Level 1 in M66. | Open rendering issue. |
-| Black story scrolls | Story scrolls appeared solid black in playable Level 1 testing. | Open rendering issue, tracked separately from the portal scene. |
-| Incomplete lighting and shadows | The M58 workaround improves lighting, with dark surfaces and missing shadows remaining. | M64 showed no visible improvement with stencil enforced. The additional M68 pair has yet to be verified active on hardware. |
-| Intermittent startup and presentation issues | Testers reported occasional startup closures, brief recovered stalls and initial cutscene flicker. | Cause and frequency are unverified. |
+These problems belong to my first Switch renderer, not necessarily the fresh ReNUT version:
 
-### Legacy coverage limits
+| Issue | Legacy status |
+| --- | --- |
+| Ruins transition | Game error following a memory allocation failure. |
+| Low gameplay performance | Sustained low frame rates in Level 1. The optional M68 pair was never verified active. |
+| Missing portal scene | Prompt text appeared, but the accompanying scene was missing. |
+| Black story scrolls | Story scrolls rendered solid black. |
+| Incomplete lighting and shadows | M58 improved lighting with a scoped stencil workaround; shadows were still missing. M64 did not improve the tested scene with stencil enforced. |
+| Startup and presentation issues | Occasional startup closures, recovered stalls and initial cutscene flicker were reported. |
 
-M66 verifies Level 1 controls, virtual figure recognition and achievement unlocks during play. Campaign completion, save persistence and achievement persistence across relaunches remain unverified. The Switch achievement viewer and interactive figure selection menu were planned.
+M66 verified Level 1 controls, virtual figure recognition and achievement unlocks on physical Switch hardware. Campaign completion and persistence across relaunches remained unverified.

@@ -1,65 +1,40 @@
 # SkylandersNX
 
-An unofficial project to bring the Xbox 360 version of *Skylanders: Spyro’s Adventure* to Nintendo Switch through native recompilation.
+I'm working on an unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
 
-**Current development: ReNUT Ultimate — Windows validation.** The original Dante’s Inferno-derived Switch implementation is preserved as a historical proof of concept. Active development has restarted from a clean ReNUT foundation.
+## December 10, 2026 — Windows gameplay update
 
-## Development update — December 9, 2026
+The new ReNUT version is finally looking the way I remember the game. I've been playing it on Windows with native Vulkan rendering, and I'm happy with the lighting, shadows and colors in the scenes I've tested.
 
-The project now follows [ChanseyIsTheBest’s original ReNUT porting methodology](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md), with native Vulkan rendering and gameplay validation on Windows before Nintendo Switch integration.
+The last thing that bothered me was that the grass and dirt looked a little too bright compared with footage of the original game. Comparing the same scene against the emulated Xbox 360 renderer revealed a difference in gamma processing. There was also a swap counter writing into the game's gamma table. Fixing the counter and applying the game's own gamma ramp made the colors and contrast much closer to the reference.
 
-| Area | Current status |
-| --- | --- |
-| Windows recompilation with emulated GPU | Level 1 manually completed; reached the Ruins. |
-| Native ReNUT Vulkan on Windows | Opening cinematics manually verified; recognizable menus, characters and environments in scripted tests. |
-| Geometry and shaders | Major vertex declaration, immediate-mode drawing, indexed drawing and shader-binding defects corrected. |
-| Scene lighting | Severe white clipping corrected by restoring the original render-target clear operations. The tested base scene is substantially closer to the reference. |
-| Remaining visual issues | Portal beam intensity, menu transparency and title-screen animation accuracy. Broader lighting, shadows and effects still require validation. |
-| Runtime stability | Short scripted native runs have succeeded; capture-sensitive guest access violations remain under investigation. |
-| ReNUT on Nintendo Switch | Integration and hardware testing have not begun. |
+Here's where things stand:
 
-Manual native Vulkan gameplay validation and the prescribed upstream checks remain outstanding. No playable ReNUT Switch release or final performance claim is being made.
+- Native Windows gameplay, including earlier testing into Level 2.
+- Working textures, lighting and dynamic shadows in the scenes tested.
+- Opening cinematics, menus, audio, controls and basic software portal support.
+- A ten-minute Windows endurance test held about 30 FPS without crashing on the preserved pre-gamma checkpoint. The corrected gamma-enabled build also passed a separate regression test.
+- Final level-transition and save/reload testing on the gamma-enabled build is still pending.
 
-## Why the change to ReNUT?
+The next step is to finish that playthrough, preserve the working Windows build, and integrate newer upstream changes before moving on to native Switch development. The new ReNUT version has not been tested on Switch yet.
 
-The original Dante-derived renderer established that the game could run on physical Switch hardware. However, graphical accuracy, performance and stability remained incomplete.
+## Why I switched to ReNUT
 
-An intermediate attempt to migrate that renderer to ReNUT while retaining a low-level GPU command translation path introduced additional complexity without achieving recognizable native game imagery. That approach was discontinued.
+My first version used a renderer based on Dante's Inferno NX. I got it running on a real Switch and played through the first level, but it still had major lighting problems, low frame rates and a crash at the Ruins transition.
 
-The current implementation starts independently from the upstream ReNUT Ultimate base and integrates the game's Direct3D functions with its existing native renderer. A working emulated-GPU reference, RenderDoc captures and original game behavior provide the basis for checking each correction. This approach prioritizes accuracy and maintainability before hardware-specific optimization.
+I tried adapting that renderer to ReNUT, but the hybrid approach became unnecessarily complicated. Instead, I started fresh using [ChanseyIsTheBest's ReNUT porting guide](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md). I'm getting the game working correctly on Windows first so I have a reliable reference when I start using the native Switch graphics backend.
 
-## Development approach
+My initial goal is a stable 30 FPS on stock Switch hardware. I'd love to reach 60 FPS if the hardware and game timing allow it, but I won't know what is realistic until I test the new renderer on the console.
 
-SkylandersNX is developed with substantial AI assistance through ChatGPT, Codex and DeepSeek (via OpenCode). Project direction, environment configuration, physical hardware testing, regression testing and milestone validation are performed by the maintainer. Implementation and technical investigations are substantially AI-assisted, with findings evaluated against test evidence.
+## First playable Switch build — M66
 
-Experimental changes are evaluated against previously verified builds, with unsuccessful attempts documented alongside successful milestones. The initial performance goal is reliable 30 FPS gameplay on stock Switch hardware, with 60 FPS an eventual enhancement goal subject to timing correctness and measured performance. Current Windows tests use a 30 FPS baseline; these results do not establish Switch performance.
+This is footage from my original Dante-derived build, not the new ReNUT version. I was able to play Level 1 using Stealth Elf through a software Portal of Power, with working controls, combat, audio and achievement unlocks. Lighting and performance were still incomplete, and the run stopped at the Ruins transition.
 
-## Historical Switch milestone — Dante-derived renderer
+[Watch the first playable Switch gameplay demonstration](https://drive.google.com/file/d/1LTQyBs0L3jQDep2NEzmyzbf35_92w2wf/view?usp=drivesdk)
 
-**M66 is the first verified playable milestone on physical Switch hardware.** The software portal recognized Stealth Elf, Level 1 character controls worked, and achievements unlocked during play. The run reached the transition to the Ruins, where a game error blocked further progression.
+## About the project
 
-**M58 is the rendering baseline used by M66.** Menus and environment textures rendered, and a narrowly scoped stencil workaround improved lighting. Lighting and shadows remain incomplete in this legacy build. Gameplay performance is low, story scrolls render black, and the portal prompt appears without its accompanying scene.
-
-**M68 is an opt-in lighting experiment.** The test build passed host validation. Both supplied hardware logs recorded the experimental pair as disabled, so its visual and performance effects are unverified. M66 remains the historical playable reference.
-
-### Verified legacy features
-
-- Native ARM64 execution on Nintendo Switch
-- Playable Level 1 gameplay
-- Character movement and combat
-- Software Portal of Power
-- Virtual Skylander recognition
-- Audio playback
-- Achievement unlocks
-- Partial lighting and texture rendering
-
-These are achievements of the original renderer, not claims about the current ReNUT implementation.
-
-### Gameplay showcase — M66
-
-The first successful demonstration of playable Level 1 gameplay on physical Nintendo Switch hardware uses the original renderer. Stealth Elf is recognized through the software Portal of Power, with functional movement, combat, audio and achievement unlocks. Lighting, shadows and performance remained incomplete.
-
-[Watch the first playable gameplay demonstration](https://drive.google.com/file/d/1LTQyBs0L3jQDep2NEzmyzbf35_92w2wf/view?usp=drivesdk)
+This is my first recompilation project. I use ChatGPT, Codex and DeepSeek to help with reverse engineering, implementation and debugging. I handle the project direction, setup, hands-on gameplay and hardware testing. I try to verify changes against the original game instead of assuming that a successful build means everything works.
 
 ## Documentation
 
@@ -68,14 +43,13 @@ The first successful demonstration of playable Level 1 gameplay on physical Nint
 - [Known issues](known-issues.md)
 - [Development history](development-history.md)
 
-## Upstream credits
+## Credits
 
-- Current foundation and porting methodology. [ReNUT Ultimate base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base) and [ReNUT NX](https://github.com/ChanseyIsTheBest/renut-nx). Special thanks to ChanseyIsTheBest.
-- Windows port and game-specific recompilation groundwork. [SSARecomp](https://github.com/tsapZ/SSARecomp)
-- Xbox 360 recompilation runtime and tooling. [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk)
-- Switch runtime and native graphics integration. [ReXGlue SDK for Switch](https://github.com/nx-mod/rexglue-sdk-nx)
-- Reference implementation for the original Switch renderer. [Dante’s Inferno NX](https://github.com/VasilkovND/dantes-inferno-nx)
-- Software Portal of Power backend used for virtual figure support. [Skylanders Portal](https://github.com/tsapZ/skylanders-portal)
-- Native Switch graphics API. [deko3d](https://github.com/devkitPro/deko3d)
+- [ReNUT Ultimate base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base) and [ReNUT NX](https://github.com/ChanseyIsTheBest/renut-nx) — the current foundation. Special thanks to ChanseyIsTheBest for recommending ReNUT and sharing the porting methodology.
+- [SSARecomp](https://github.com/tsapZ/SSARecomp) — Windows port and game-specific recompilation groundwork.
+- [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) and [ReXGlue SDK for Switch](https://github.com/nx-mod/rexglue-sdk-nx) — recompilation runtime and Switch support.
+- [Dante's Inferno NX](https://github.com/VasilkovND/dantes-inferno-nx) — the reference for my original Switch build.
+- [Skylanders Portal](https://github.com/tsapZ/skylanders-portal) — software Portal of Power backend.
+- [deko3d](https://github.com/devkitPro/deko3d) — native Switch graphics API.
 
-SkylandersNX is a fan project. This documentation repository contains no game files, figure data, generated game code, or executable downloads.
+This is a fan project. This repository is for development documentation and does not include game files, figure data, generated game code or executable downloads.
