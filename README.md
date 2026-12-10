@@ -1,6 +1,6 @@
 # SkylandersNX
 
-I'm working on an unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
+Unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
 
 ## December 10, 2026 — Windows gameplay update
 
