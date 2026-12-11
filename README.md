@@ -2,10 +2,6 @@
 
 Unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
 
-## December 11, 2026 — Windows foundation complete
-
-Step 1 of the fresh ReNUT port is complete. The native Windows Vulkan build has passed final gameplay and technical validation, and the first two upstream integration gates are closed with 72 upstream changes integrated.
-
 ## December 11, 2026 — Native Switch rendering and first playable Ryujinx build
 
 The fresh ReNUT port has successfully transitioned from Windows to native ARM64 execution using the deko3d graphics backend.
@@ -17,6 +13,10 @@ A significant rendering defect affecting scene compositing was traced to incorre
 I'm currently focusing on restoring shadow fidelity and completing graphical validation before testing the new build on physical Switch hardware.
 
 The performance target remains a stable 30 FPS at stock clocks. Actual hardware performance has not yet been measured, and dedicated optimization has not begun.
+
+## December 11, 2026 — Windows foundation complete
+
+Step 1 of the fresh ReNUT port is complete. The native Windows Vulkan build has passed final gameplay and technical validation, and the first two upstream integration gates are closed with 72 upstream changes integrated.
 
 ### Verified progress
 
