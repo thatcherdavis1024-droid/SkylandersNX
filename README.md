@@ -2,6 +2,14 @@
 
 Unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
 
+## December 11, 2026 — First playable Fresh ReNUT build on physical Switch
+
+The fresh native ARM64/deko3d build now runs on my Nintendo Switch. Opening cinematics, title menus, level selection and 3D gameplay with Spyro are working. Graphics look correct in the scenes I tested.
+
+This is a development milestone, not a release-ready build. Frame rates are noticeably low in menus and gameplay, and the initial loading icon briefly stalls before recovering. No crash was observed during the initial session; full-level completion, the Ruins transition and save/reload on Switch remain unverified.
+
+The immediate focus is preserving this hardware baseline, completing the remaining validation requirements and following ReNUT's prescribed enhancement and optimization stages. The target remains stable 30 FPS at stock clocks; exact hardware FPS has not yet been measured. Switch controller mappings and shader preparation also need attention.
+
 ## December 11, 2026 — Native Switch rendering and first playable Ryujinx build
 
 The fresh ReNUT port has successfully transitioned from Windows to native ARM64 execution using the deko3d graphics backend.
@@ -10,7 +18,7 @@ Initial Ryujinx testing has confirmed working startup cinematics, menus, softwar
 
 A significant rendering defect affecting scene compositing was traced to incorrect shader-state classification in the renderer's fast draw path. The correction has passed multiple cold-cache and warm-cache tests without relying on shader-cache workarounds.
 
-I'm currently focusing on restoring shadow fidelity and completing graphical validation before testing the new build on physical Switch hardware.
+The subsequent shadow correction restored the CPU-visible packed-depth resolve at scaled resolutions, enabling visible shadows in Ryujinx. The corrected build became the baseline for the first physical Switch session.
 
 The performance target remains a stable 30 FPS at stock clocks. Actual hardware performance has not yet been measured, and dedicated optimization has not begun.
 
@@ -34,9 +42,9 @@ The correction uses the game's existing render-job completion wait before the af
 
 ### Current development focus
 
-Calling-convention and ABI preparation is now underway. All 90 reported register-liveness census sites have documented dispositions, with final verification on the Step 2 tree remaining before native deko3d implementation.
+Calling-convention and ABI verification was subsequently completed, preserving the documented dispositions for all 90 reported exit-census sites.
 
-The fresh ReNUT version is still a Windows build. The original M66 demonstration below remains the verified physical Switch milestone. Neither full-campaign stability nor Switch performance has been established for the new port.
+This Windows checkpoint remains the reference for the fresh Switch implementation. The original M66 demonstration below is retained as a separate historical milestone.
 
 ## Why I switched to ReNUT
 

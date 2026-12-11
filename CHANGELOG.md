@@ -1,5 +1,15 @@
 # Changelog
 
+## December 11, 2026 — Native Switch gameplay and first Fresh hardware test
+
+- Completed the calling-convention census and preserved the validated render-lifetime correction across regeneration.
+- Built the native ARM64 NRO with deko3d; confirmed startup, menus, cinematics and Shattered Island gameplay in Ryujinx.
+- Corrected the fast draw path's shader-state classification, which had reused a stale pixel shader and texture bindings. Cold-cache and warm-cache validation passed.
+- Restored the CPU-visible packed depth resolve at scaled resolutions. The previous 1.0x-only gate left the docked 1.5x guest depth destination empty; the correction maps scaled host samples to guest texels. Visible shadows were confirmed manually in Ryujinx.
+- Preserved the corrected native build and rollback artifacts. A separate upload-cache experiment did not establish a safe improvement; the existing enabled setting remains.
+- Launched the Fresh build on physical Switch and reached gameplay with Spyro. Cinematics, menus and level selection work, with visually correct graphics in the tested scenes.
+- Recorded low menu and gameplay frame rates and a recoverable startup stall. Hardware FPS, full-level completion and Ruins progression remain unverified. Controller mappings and native shader preparation are upcoming work.
+
 ## December 11, 2026 — Step 1 complete; upstream integration validated
 
 - Integrated and preserved 72 upstream changes across Gates 1 and 2, retaining the accepted Windows rendering, gamma and audio corrections.

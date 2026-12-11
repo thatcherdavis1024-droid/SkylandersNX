@@ -1,6 +1,19 @@
 # Known issues
 
-## Current ReNUT version (Windows)
+## Current ReNUT version — physical Switch
+
+The fresh native ARM64/deko3d build reaches Spyro gameplay on physical hardware. Graphics look correct in the initial manually tested scenes; this does not establish complete retail parity or campaign coverage.
+
+| Issue | Current status |
+| --- | --- |
+| Low frame rate | Menus, level selection and gameplay are noticeably slow. Exact hardware FPS, clocks and mode have not been recorded. |
+| Depth readback cost | Corrected scaled readback restored visible shadows in Ryujinx but substantially reduced emulated performance. Actual console readback cost is not yet measured. |
+| Startup and shader stutter | Initial loading icon briefly stalls and recovers. Runtime shader compilation was observed in Ryujinx; native first-launch preparation remains to be evaluated. |
+| Controller bindings | Switch-specific mappings and prompts need adjustment. |
+| Hardware progression | Initial gameplay works; full-level completion, rapid dialogue skipping, Ruins transition, save/reload and later chapters remain unverified. |
+| Hardware feature coverage | Audio, portal scene and figure swapping, achievements and multiplayer require further testing. |
+
+## Accepted ReNUT Windows reference
 
 The accepted December 11 build completes Shattered Island and loads the Ruins, with tested visual fidelity, audio, portal functionality and save/reload behavior. The remaining limitations are tracked separately from the completed Step 1 acceptance.
 
@@ -12,7 +25,7 @@ The accepted December 11 build completes Shattered Island and loads the Ruins, w
 | Render-object lifetime coverage | The reproduced billboard crash is corrected in the tested array-teardown paths. Prebuilt but not yet queued work, other destruction paths and object reuse remain potential risks outside the correction. |
 | Instrumented capture stability | Some earlier combined or RenderDoc-instrumented runs lost the Vulkan device. The final normal validation run reported no device loss or port-specific renderer fault. |
 | Campaign and feature coverage | Later chapters, full achievement and figure persistence, multiplayer and other untested mechanics still need broader testing. Virtual figure selection UI and physical USB portal support are not implemented features. |
-| Switch integration and performance | The fresh ReNUT version has not yet been built and validated on physical Switch hardware. Windows frame times do not establish Switch performance. |
+| Switch integration and performance | Initial native Switch gameplay is established separately above. Windows frame times do not establish Switch performance. |
 
 ### Windows stability evidence
 

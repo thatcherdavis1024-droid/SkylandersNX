@@ -12,29 +12,30 @@ The remaining visual differences, material-variant rejection and potential lifet
 
 72 upstream changes have been integrated and validated. The final corrected Windows runtime, regression evidence and rollback inputs are preserved. The later upstream batch remains separate from this accepted checkpoint.
 
-## 2. Calling conventions (current)
+## 2. Calling conventions (complete)
 
-- Complete final entry/exit ABI census checks on the exact working tree. All 90 reported exit sites have documented dispositions; final confirmation remains pending.
-- Require the accepted render-lifetime correction to be reapplied and verified after regeneration and before builds.
-- Preserve the conservative numerical settings and use the methodology's conservative ABI configuration if future census results cannot be justified.
-- Establish the native renderer prerequisites before advancing.
+The final ABI census was completed with documented dispositions for all 90 reported exit sites. The accepted render-lifetime correction is verified after regeneration and before builds. Conservative numerical settings remain in effect.
 
-## 3. Native Switch backend
+## 3. Native Switch backend (working; final validation pending)
 
-- Build for ARM64 with the native deko3d renderer.
-- Carry over the verified game-specific rendering behavior, including the packed depth resolve needed by the shadow system.
-- Check shader variants, resource management, synchronization and presentation.
+Native ARM64/deko3d compilation and gameplay are established. Shader-state classification and scaled packed-depth readback corrections are preserved. Further fidelity and stability checks remain necessary.
 
-## 4. Emulator and physical Switch testing
+## 4. Emulator and physical Switch testing (initial gameplay reached)
 
-- Establish initial Ryujinx validation with the new native backend.
-- Perform subsequent physical Switch validation at the prescribed stage, after the applicable implementation and enhancement work.
-- Check boot, cinematics, menus, gameplay, audio, portal recognition, saves and chapter transitions.
-- Verify progression beyond the original M66 failure instead of assuming the new implementation resolves it.
+- Initial Ryujinx cold/warm gameplay validation passed. Visible shadows were confirmed after correcting scaled depth readback.
+- The Fresh build now launches and reaches gameplay on physical Switch. Graphics look correct in the tested scenes; frame rates are low, including in menus.
+- Preserve the hardware baseline and establish measured frame times, clock/mode and cold/warm behavior. Check the remaining prescribed validation criteria before closing the stage.
+- Complete outstanding progression, audio, portal and save/reload coverage; verify the Ruins transition rather than assuming the original M66 failure is resolved on hardware.
+
+## 5. Enhancements (next prescribed stage, subject to validation)
+
+- Improve Switch controller mappings and prompts.
+- Verify and use upstream shader preparation tools to reduce runtime compilation.
+- Profile hardware performance and investigate demonstrated bottlenecks within the prescribed scope without sacrificing established visual correctness.
 
 ## Later work
 
-- Follow the prescribed optimization sequence after native rendering and initial Ryujinx bring-up: enhancements, hot functions and machine copies, not-exact switches, media compression, then PGO/LTO. Apply the required validation at each stage.
+- Follow the prescribed optimization sequence after the applicable validation and enhancement work: hot functions and machine copies, not-exact switches, media compression, then PGO/LTO. Apply the required validation at each stage.
 - Profile CPU, GPU, memory and synchronization on Switch, verifying changes against the accepted Windows reference and hardware behavior.
 - Aim for reliable 30 FPS at stock clocks. Explore 60 FPS if timing and measured performance permit.
 - Full virtual portal menu for figure selection and swapping, with persistent figure data. The basic software portal is already working on Windows.

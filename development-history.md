@@ -69,3 +69,15 @@ Three manual runs of the corrected native Vulkan build completed Level 1 and ent
 Gate 2 was formally closed after visual, audio, portal and persistence acceptance. The accepted runtime and exact correction are preserved with verified rollback evidence. Remaining potential lifetime hazards and the material-variant rejection are documented rather than treated as resolved. The campaign beyond the tested progression is still unverified.
 
 Step 1 is complete. Calling-convention preparation has accounted for all 90 reported exit-census sites, and the build plan now requires verification of the correction after code regeneration. Final ABI verification is the next checkpoint before native deko3d work. Fresh ReNUT has not yet been tested on Switch.
+
+### December 11, 2026 — Native deko3d and first Fresh hardware gameplay
+
+The final calling-convention checks were completed before native ARM64 bring-up. With the game-specific renderer hooks enabled, the first NRO reached startup cinematics and later playable Shattered Island in Ryujinx.
+
+A purple scene-compositing regression was isolated to the fast draw path's field classification. A pixel-shader pointer write was treated as index state, leaving stale shader and texture bindings active. Correcting that classification restored the post-processing passes and passed repeated cold-cache and warm-cache tests.
+
+The missing shadows had a separate cause. The CPU-visible depth resolve was restricted to a 1.0x render scale, so docked 1.5x rendering left the guest depth destination empty. Mapping the scaled depth samples back to native guest texels restored the readback and visible shadows in manual Ryujinx gameplay without changing the game's shadow classification. The added synchronous readback also made performance substantially worse. A separate upload-cache setting experiment did not demonstrate a safe improvement, and the existing enabled setting was retained.
+
+I then launched the corrected Fresh build on my physical Switch. Opening cinematics, menus, level selection and Spyro gameplay worked. The graphics looked correct in the scenes I tested. The initial loading icon briefly froze and recovered; menu and gameplay frame rates were noticeably low. No crash was observed during that initial session. I have not yet completed the first level or verified the Ruins transition on this build.
+
+This is the first physical gameplay milestone for the fresh ReNUT implementation, separate from M66. The working hardware build is the baseline for further validation, shader preparation, controller improvements and the prescribed optimization sequence. Stable 30 FPS at stock clocks remains the target, not a measured result.
