@@ -54,4 +54,18 @@ When I compared the game with original Xbox 360 gameplay videos, the colors stil
 
 The gamma-enabled build passed a separate 195-second regression, and I'm now happy with the visuals in my manual test. There are still small measured differences and a rare material warning, so I am not claiming pixel-perfect retail accuracy or complete campaign coverage.
 
-The new ReNUT version is still a Windows build. My original M66 footage remains the verified physical Switch gameplay milestone. Next is final manual progression testing, followed by upstream integration and the native Switch backend.
+The new ReNUT version is still a Windows build. My original M66 footage remains the verified physical Switch gameplay milestone. At this checkpoint, final manual progression testing and upstream integration were still pending.
+
+### December 11, 2026 — Upstream integration and level-transition stability
+
+The first two upstream integration gates brought 72 changes into the fresh port. During regression testing, rapidly pressing A through the end of Shattered Island repeatedly exposed a billboard use-after-free. A render worker could still reference an action when the game thread returned it to the object pool, leaving an invalid dispatch target.
+
+Several smaller experiments helped isolate the problem. Correcting scheduler idle-read ordering was insufficient, even when the process was restricted to a single logical processor. An earlier correction also incorrectly restricted a legitimate loading-worker submission path and was withdrawn. The emulated Xenos comparison reached the hub, but had visual differences and did not establish equivalent callback coverage.
+
+The final correction waits through the existing guest scheduler before the two identified array-teardown routines begin destroying objects. This is a targeted lifetime correction rather than a general renderer redesign. I wanted to resolve the crash before porting to ARM64 because players should be able to skip dialogue and cinematics without changing how they play the game.
+
+Three manual runs of the corrected native Vulkan build completed Level 1 and entered the Ruins without the original crash, including the single-logical-processor configuration. In the final run, the trace recorded 117 destruction boundaries and two waits on outstanding render work, both returning with zero queued and active work. The applicable final-artifact checks reproduced the accepted validation results, including 19,961 draw comparisons with no differences.
+
+Gate 2 was formally closed after visual, audio, portal and persistence acceptance. The accepted runtime and exact correction are preserved with verified rollback evidence. Remaining potential lifetime hazards and the material-variant rejection are documented rather than treated as resolved. The campaign beyond the tested progression is still unverified.
+
+Step 1 is complete. Calling-convention preparation has accounted for all 90 reported exit-census sites, and the build plan now requires verification of the correction after code regeneration. Final ABI verification is the next checkpoint before native deko3d work. Fresh ReNUT has not yet been tested on Switch.

@@ -2,39 +2,47 @@
 
 Unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
 
-## December 10, 2026 — Windows gameplay update
+## December 11, 2026 — Windows foundation complete
 
-The new ReNUT version is finally looking the way I remember the game. I've been playing it on Windows with native Vulkan rendering, and I'm happy with the lighting, shadows and colors in the scenes I've tested.
+Step 1 of the fresh ReNUT port is complete. The native Windows Vulkan build has passed final gameplay and technical validation, and the first two upstream integration gates are closed with 72 upstream changes integrated.
 
-The last thing that bothered me was that the grass and dirt looked a little too bright compared with footage of the original game. Comparing the same scene against the emulated Xbox 360 renderer revealed a difference in gamma processing. There was also a swap counter writing into the game's gamma table. Fixing the counter and applying the game's own gamma ramp made the colors and contrast much closer to the reference.
+### Verified progress
 
-Here's where things stand:
+- Working cinematics, menus, controls, combat, audio and basic software Portal of Power support.
+- Corrected material handling, world lighting, terrain seams, dynamic shadows and guest gamma processing in the tested scenes.
+- Successful completion of Shattered Island, including save progression, the Ruins transition and save/reload testing.
+- Three successful manual runs of the corrected level-transition build, including a single-logical-processor test that previously reproduced the crash.
+- Final rendering snapshot validation: 19,961 draws checked with no differences in the tested comparison. The accepted Windows runtime and its build inputs are preserved for regression testing.
 
-- Native Windows gameplay, including earlier testing into Level 2.
-- Working textures, lighting and dynamic shadows in the scenes tested.
-- Opening cinematics, menus, audio, controls and basic software portal support.
-- A ten-minute Windows endurance test held about 30 FPS without crashing on the preserved pre-gamma checkpoint. The corrected gamma-enabled build also passed a separate regression test.
-- Final level-transition and save/reload testing on the gamma-enabled build is still pending.
+### Level-transition stability
 
-The next step is to finish that playthrough, preserve the working Windows build, and integrate newer upstream changes before moving on to native Switch development. The new ReNUT version has not been tested on Switch yet.
+Rapidly pressing A near the end of the first level exposed a render-thread lifetime issue: billboard objects could be destroyed while outstanding render work still referenced them. I chose to resolve this before moving to Switch development because skipping dialogue and completion screens is normal gameplay, particularly for returning players.
+
+The correction uses the game's existing render-job completion wait before the affected destruction routines. Gameplay traces confirmed that outstanding work was drained before destruction. The original crash no longer reproduces in the tested configurations; broader campaign and object-lifetime coverage remains outstanding.
+
+### Current development focus
+
+Calling-convention and ABI preparation is now underway. All 90 reported register-liveness census sites have documented dispositions, with final verification on the Step 2 tree remaining before native deko3d implementation.
+
+The fresh ReNUT version is still a Windows build. The original M66 demonstration below remains the verified physical Switch milestone. Neither full-campaign stability nor Switch performance has been established for the new port.
 
 ## Why I switched to ReNUT
 
-My first version used a renderer based on Dante's Inferno NX. I got it running on a real Switch and played through the first level, but it still had major lighting problems, low frame rates and a crash at the Ruins transition.
+The original Dante's Inferno NX-derived renderer reached playable Level 1 on physical Switch hardware, but significant lighting and performance limitations remained, along with a crash at the Ruins transition. An attempted hybrid migration to ReNUT increased complexity without restoring native game imagery.
 
-I tried adapting that renderer to ReNUT, but the hybrid approach became unnecessarily complicated. Instead, I started fresh using [ChanseyIsTheBest's ReNUT porting guide](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md). I'm getting the game working correctly on Windows first so I have a reliable reference when I start using the native Switch graphics backend.
+I decided to start fresh using [ChanseyIsTheBest's ReNUT porting guide](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md). Establishing a validated Windows reference before implementing the native Switch graphics backend provides a more reliable foundation for distinguishing game-specific defects from platform-specific issues.
 
-My initial goal is a stable 30 FPS on stock Switch hardware. I'd love to reach 60 FPS if the hardware and game timing allow it, but I won't know what is realistic until I test the new renderer on the console.
+My initial performance target is a stable 30 FPS on stock Switch hardware. Reaching 60 FPS remains a stretch goal, subject to hardware measurements and game timing.
 
 ## First playable Switch build — M66
 
-This is footage from my original Dante-derived build, not the new ReNUT version. I was able to play Level 1 using Stealth Elf through a software Portal of Power, with working controls, combat, audio and achievement unlocks. Lighting and performance were still incomplete, and the run stopped at the Ruins transition.
+This footage is from the original Dante-derived build, not the new ReNUT version. Level 1 was playable using Stealth Elf through a software Portal of Power, with working controls, combat, audio and achievement unlocks. Lighting and performance were still incomplete, and the run stopped at the Ruins transition.
 
 [Watch the first playable Switch gameplay demonstration](https://drive.google.com/file/d/1LTQyBs0L3jQDep2NEzmyzbf35_92w2wf/view?usp=drivesdk)
 
 ## About the project
 
-This is my first recompilation project. I use ChatGPT, Codex and DeepSeek to help with reverse engineering, implementation and debugging. I handle the project direction, setup, hands-on gameplay and hardware testing. I try to verify changes against the original game instead of assuming that a successful build means everything works.
+This is my first recompilation project. I use ChatGPT, Codex and DeepSeek to assist with reverse engineering, implementation and debugging. Project direction, setup, hands-on gameplay and physical hardware testing remain my responsibility. Changes are evaluated against the original game and recorded validation results rather than treating a successful build as proof of correctness.
 
 ## Documentation
 

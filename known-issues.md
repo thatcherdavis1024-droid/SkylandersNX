@@ -2,20 +2,21 @@
 
 ## Current ReNUT version (Windows)
 
-The game looks right to me in the scenes I've played on the gamma-enabled build. These are the things that still need verification:
+The accepted December 11 build completes Shattered Island and loads the Ruins, with tested visual fidelity, audio, portal functionality and save/reload behavior. The remaining limitations are tracked separately from the completed Step 1 acceptance.
 
 | Issue | Current status |
 | --- | --- |
-| Final-runtime chapter progression | Earlier native gameplay reached Level 2. The final gamma-enabled build still needs a complete Shattered Island/Ruins/next-chapter transition test and save/reload check. |
-| Rare material-state rejection | A guarded compiled-material submission was rejected in two test processes. The game continued, but the packet and effect on the next draw have not been captured. A gated diagnostic is ready; the warning is not confirmed harmless. |
+| Broader chapter progression and endurance | The corrected final build reached the Ruins in three manual runs. Extended cross-level endurance and the remainder of the campaign are not yet validated. |
+| Rare material-state rejection | The existing guarded material-variant rejection remains an accepted, non-blocking coverage limitation. Its root cause and complete visual impact are not established. |
 | Exact retail color and shadow fidelity | The corrected guest gamma ramp matches the Xenos table and improves the tested scenes. Small residual brightness differences remain. The capture chain of retail gameplay videos is unknown. |
-| Instrumented capture stability | Some combined or RenderDoc-instrumented runs have lost the Vulkan device. Normal tests have succeeded. The exact cause remains unverified. |
-| Campaign and feature coverage | Later chapters, full achievement and figure persistence, multiplayer and other untested mechanics still need broader testing. The virtual figure selection UI and physical USB portal are not implemented features. |
-| Switch integration and performance | The new ReNUT version has not yet been built and validated on physical Switch hardware. Windows frame times do not establish Switch performance. |
+| Render-object lifetime coverage | The reproduced billboard crash is corrected in the tested array-teardown paths. Prebuilt but not yet queued work, other destruction paths and object reuse remain potential risks outside the correction. |
+| Instrumented capture stability | Some earlier combined or RenderDoc-instrumented runs lost the Vulkan device. The final normal validation run reported no device loss or port-specific renderer fault. |
+| Campaign and feature coverage | Later chapters, full achievement and figure persistence, multiplayer and other untested mechanics still need broader testing. Virtual figure selection UI and physical USB portal support are not implemented features. |
+| Switch integration and performance | The fresh ReNUT version has not yet been built and validated on physical Switch hardware. Windows frame times do not establish Switch performance. |
 
 ### Windows stability evidence
 
-The preserved shadow-corrected baseline completed 610 seconds of gameplay testing at about 30 FPS with no crash, guest access violation or device loss. The subsequent gamma-enabled regression lasted 195 seconds. The earlier deferred index-buffer header fault was corrected; this does not prove the absence of all future lifetime defects. The test results apply to those specific workloads, not the full campaign.
+The preserved shadow-corrected baseline completed 610 seconds at approximately 30 FPS without a crash, guest access violation or device loss; the subsequent gamma-enabled regression lasted 195 seconds. The final corrected runtime passed three manual Level 1 completion tests, including single-logical-processor execution, and its render-drain trace confirmed waits on outstanding work. These results address the demonstrated failure, not all possible lifetime issues or the full campaign.
 
 ## Original Dante-derived M66/M68 (archived)
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## December 11, 2026 — Step 1 complete; upstream integration validated
+
+- Integrated and preserved 72 upstream changes across Gates 1 and 2, retaining the accepted Windows rendering, gamma and audio corrections.
+- Diagnosed a reproducible billboard use-after-free during rapid-A Level 1 completion. Correcting scheduler idle-read ordering alone did not resolve the fault; it also reproduced on a single logical processor.
+- Corrected the affected array-destruction paths to wait for outstanding render jobs using the guest scheduler. No input restrictions, arbitrary delays or dropped render work were introduced.
+- Completed three manual validation runs of the corrected build, including unrestricted and single-logical-processor execution. All reached the Ruins without the original crash. Drain traces confirmed actual outstanding work was completed.
+- Accepted visuals, shadows, gamma, audio, basic software portal support and save/reload behavior for the final PC artifact.
+- Repeated the applicable technical validation on the final code state: 19,961 draw snapshots with zero differences, clean applicable routing and indirect-call checks, and healthy audio/threading results. Preserved the accepted runtime, rollback checkpoint and validation evidence.
+- Closed Gate 2. The rare material-variant rejection and broader lifetime/campaign coverage remain documented limitations.
+- Completed preparation of the Step 2 calling-convention plan, including dispositions for all 90 reported exit-census sites and a mandatory regeneration check to retain the lifetime correction. Final ABI confirmation is next; no new Switch build yet.
+
 ## December 10, 2026 — Windows gameplay and visual fidelity
 
 - Restored missing material state, diffuse and specular lighting, and corrected terrain seams.

@@ -1,20 +1,23 @@
 # Roadmap
 
-I'm following [ChanseyIsTheBest's ReNUT porting methodology](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md). The order matters more to me than setting a release date.
+I'm following [ChanseyIsTheBest's ReNUT porting methodology](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base/blob/main/docs/porting-a-360-game-prompt.md). Preserving the validation sequence takes priority over setting a release date.
 
-## 1. Finish Windows validation (current)
+## 1. Windows validation (complete)
 
-The major rendering work is done for the scenes I've tested. I still need to finish the manual playthrough on the gamma-enabled build, verify the transition from Shattered Island through the Ruins into the next chapter, and check saving and reloading. Then I'll preserve the final working runtime and complete Step 1 acceptance.
+The native Windows Vulkan reference is accepted as of December 11, 2026. Lighting, terrain, shadows, gamma, audio, basic software portal support and save/reload have been validated in the tested scenes. The corrected build consistently completed Shattered Island and entered the Ruins in three manual runs. Representative endurance testing passed on the earlier baseline; extended campaign coverage remains deferred.
 
-The remaining minor visual differences and rare material warning are tracked in [known issues](known-issues.md).
+The remaining visual differences, material-variant rejection and potential lifetime risks are tracked in [known issues](known-issues.md).
 
-## Between Steps 1 and 2: upstream integration
+## Between Steps 1 and 2: upstream integration (Gates 1 and 2 complete)
 
-Review newer ReNUT changes, integrate them carefully and repeat the necessary Windows regression tests against the preserved baseline. I want to keep the working lighting, shadows, audio and gameplay intact before changing platforms.
+72 upstream changes have been integrated and validated. The final corrected Windows runtime, regression evidence and rollback inputs are preserved. The later upstream batch remains separate from this accepted checkpoint.
 
-## 2. Calling conventions
+## 2. Calling conventions (current)
 
-Complete the calling convention and ABI checks required by the upstream guide. Keep the conservative numerical settings unless evidence supports changing them.
+- Complete final entry/exit ABI census checks on the exact working tree. All 90 reported exit sites have documented dispositions; final confirmation remains pending.
+- Require the accepted render-lifetime correction to be reapplied and verified after regeneration and before builds.
+- Preserve the conservative numerical settings and use the methodology's conservative ABI configuration if future census results cannot be justified.
+- Establish the native renderer prerequisites before advancing.
 
 ## 3. Native Switch backend
 
@@ -24,16 +27,18 @@ Complete the calling convention and ABI checks required by the upstream guide. K
 
 ## 4. Emulator and physical Switch testing
 
-- Test the new build in Ryujinx, then on my Switch.
+- Establish initial Ryujinx validation with the new native backend.
+- Perform subsequent physical Switch validation at the prescribed stage, after the applicable implementation and enhancement work.
 - Check boot, cinematics, menus, gameplay, audio, portal recognition, saves and chapter transitions.
 - Verify progression beyond the original M66 failure instead of assuming the new implementation resolves it.
 
 ## Later work
 
+- Follow the prescribed optimization sequence after native rendering and initial Ryujinx bring-up: enhancements, hot functions and machine copies, not-exact switches, media compression, then PGO/LTO. Apply the required validation at each stage.
+- Profile CPU, GPU, memory and synchronization on Switch, verifying changes against the accepted Windows reference and hardware behavior.
+- Aim for reliable 30 FPS at stock clocks. Explore 60 FPS if timing and measured performance permit.
 - Full virtual portal menu for figure selection and swapping, with persistent figure data. The basic software portal is already working on Windows.
 - Investigate optional physical USB portal support. This is a future possibility, not a confirmed feature.
-- Profile CPU, GPU, memory and synchronization on Switch; apply upstream shader prediction and optimization steps at the prescribed stages.
-- Aim for reliable 30 FPS at stock clocks. Explore 60 FPS if timing and measured performance permit.
 - Test more chapters, achievements, multiplayer and save persistence before considering a release.
 
 ## Original Switch roadmap (archived)
