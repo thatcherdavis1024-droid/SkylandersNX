@@ -1,5 +1,16 @@
 # Changelog
 
+## December 12, 2026 — Physical progression and accepted PGO/LTO
+
+- Verified native Switch lighting and shadows. Cached depth staging reduced measured depth readback time from 95.28 to 36.60 ms; block-based readback reduced it further to 11.86 ms in the tested windows.
+- Integrated the applicable subsequent upstream changes. Corrected a packaged test-input script, missing cinematic shaders and a repeated generated-code optimization that had regressed gameplay audio.
+- Deferred machine-copy experiments, non-exact numerical switches and media conversion where the available evidence did not justify adopting them. Kept conservative settings and rollback artifacts.
+- Identified why the earlier level-transition fix had been omitted from the actual compiled generated units. Restored it, added a fail-closed build dependency and linked-artifact verification, and tested that removing the correction stops the build.
+- Verified save/reload, first-chapter replay, completion and return to the Ruins on physical Switch with the corrected control. Repeated successful progression on the instrumented build and collected fresh profiling data (592 merged profile files).
+- Built and validated the PGO/LTO optimized runtime and external GLSL package. The final optimized physical run completed Shattered Island, rewrote the completion save and returned to the Ruins with audio and no reported fatal dispatch error.
+- Accepted clean-window median FPS gains of 19.7% in heavy gameplay, 28.4% in the comparable heavy draw band and 14.3% in smaller scenes. Matched render time fell 36.6%; GPU time was nearly unchanged. Ruins performance remains inconclusive, and 30 FPS is not yet sustained.
+- Closed Item 9; final packaging and technical handoff remain pending. No public build released.
+
 ## December 11, 2026 — Native Switch gameplay and first Fresh hardware test
 
 - Completed the calling-convention census and preserved the validated render-lifetime correction across regeneration.

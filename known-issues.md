@@ -1,17 +1,19 @@
 # Known issues
 
-## Current ReNUT version — physical Switch
+## Current ReNUT version — physical Switch (December 12, 2026)
 
-The fresh native ARM64/deko3d build reaches Spyro gameplay on physical hardware. Graphics look correct in the initial manually tested scenes; this does not establish complete retail parity or campaign coverage.
+The accepted optimized native ARM64/deko3d build completes Shattered Island, saves progress, returns to the Ruins and supports replay in the tested configuration. This does not establish complete retail parity or campaign coverage.
 
 | Issue | Current status |
 | --- | --- |
-| Low frame rate | Menus, level selection and gameplay are noticeably slow. Exact hardware FPS, clocks and mode have not been recorded. |
-| Depth readback cost | Corrected scaled readback restored visible shadows in Ryujinx but substantially reduced emulated performance. Actual console readback cost is not yet measured. |
-| Startup and shader stutter | Initial loading icon briefly stalls and recovers. Runtime shader compilation was observed in Ryujinx; native first-launch preparation remains to be evaluated. |
-| Controller bindings | Switch-specific mappings and prompts need adjustment. |
-| Hardware progression | Initial gameplay works; full-level completion, rapid dialogue skipping, Ruins transition, save/reload and later chapters remain unverified. |
-| Hardware feature coverage | Audio, portal scene and figure swapping, achievements and multiplayer require further testing. |
+| Frame rate | Clean-window medians: 11.56 FPS in heavy gameplay, 12.63 FPS in the narrower comparable heavy band and 21.77 FPS in smaller scenes at stock handheld clocks. Stable 30 FPS remains a target. |
+| Remaining CPU/GPU cost | Comparable heavy median render time is 42.06 ms and GPU time 39.01 ms, both above a 33.33 ms budget. End-to-end bottlenecks require further measurement. |
+| Depth readback | Cached and block paths substantially reduced the measured cost while retaining the required guest readback. Other workloads and scaling configurations need broader coverage. |
+| Shader preparation and startup | The optimized test loaded the external GLSL package and reported zero runtime shader compiles or blocking with a warm cache. Cold-cache behavior and final packaging remain to be assessed. |
+| Controller bindings | Basic handheld player-one input works; alternate Xbox/Switch mappings and matching prompts remain outstanding. |
+| Hardware progression | First chapter completion, save/reload, replay and Ruins transition verified. The specific stale-object crash is corrected; other chapters and lifetime paths remain unverified. |
+| Hardware feature coverage | Audio and achievement unlocks observed; full virtual portal selection, figure swapping/persistence, multiplayer and other mechanics need work. |
+| Ruins performance | The existing optimized/control measurements have different draw workloads; no reliable Ruins-specific gain or regression is established. |
 
 ## Accepted ReNUT Windows reference
 

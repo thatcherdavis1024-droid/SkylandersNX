@@ -2,13 +2,39 @@
 
 Unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
 
+## December 12, 2026 — First chapter completed on Switch; PGO/LTO accepted
+
+The fresh native ReNUT build now completes Shattered Island on physical Nintendo Switch, saves chapter progress, returns to the Ruins and supports replaying the first chapter. I tested the corrected normal build, the profiling build and the final optimized build through the level transition. The original render-object lifetime crash is corrected in these tests, and the build now checks that the correction survives code regeneration.
+
+Performance work included cached and block-based depth readback, further upstream ReNUT integration, and profile-guided optimization (PGO) with link-time optimization (LTO). I collected the profiling data by playing on the Switch itself.
+
+### Measured physical Switch performance
+
+Stock handheld clocks: CPU 1020 MHz, GPU 460.8 MHz, memory 1331.2 MHz. The comparison is between the corrected normal build and accepted PGO/LTO build, excluding shader compilation, blocking and warm-up windows.
+
+| Gameplay workload | Control median FPS | Optimized median FPS | Change |
+| --- | ---: | ---: | ---: |
+| Heavy (at least 2,500 draws/frame) | 9.66 | 11.56 | +19.7% |
+| Comparable heavy band (2,800–3,400 draws/frame) | 9.84 | 12.63 | +28.4% |
+| Smaller scenes (below 1,500 draws/frame) | 19.04 | 21.77 | +14.3% |
+
+In the comparable heavy band, median render-thread time fell from 66.30 to 42.06 ms (−36.6%), while GPU time changed from 40.15 to 39.01 ms. The sample contains three control and five optimized ten-second windows, with similar median draw counts (3,089 versus 3,050). These are measured workload-specific results, not a guarantee of improvement throughout the campaign. Some smaller scenes reached 28.19 FPS in a clean gameplay window.
+
+The final optimized run completed the chapter, rewrote the completion save and returned to the Ruins with working audio and external shader loading, without a reported fatal error. The Ruins-specific performance comparison remains inconclusive due to different workloads.
+
+### Current status
+
+Nine of eleven items in the current integration and optimization plan are closed. Packaging and final technical handoff are next. Stable 30 FPS at stock clocks remains the target; heavy scenes are still substantially below it. Full campaign testing, persistent figure selection/swapping, controller prompt configuration and broader feature validation remain outstanding.
+
+This is a development milestone, not a public build or release announcement. No game files, binaries or private evidence are being distributed.
+
 ## December 11, 2026 — First playable Fresh ReNUT build on physical Switch
 
-The fresh native ARM64/deko3d build now runs on my Nintendo Switch. Opening cinematics, title menus, level selection and 3D gameplay with Spyro are working. Graphics look correct in the scenes I tested.
+At this initial checkpoint, the fresh native ARM64/deko3d build first ran on my Nintendo Switch. Opening cinematics, title menus, level selection and 3D gameplay with Spyro are working. Graphics look correct in the scenes I tested.
 
-This is a development milestone, not a release-ready build. Frame rates are noticeably low in menus and gameplay, and the initial loading icon briefly stalls before recovering. No crash was observed during the initial session; full-level completion, the Ruins transition and save/reload on Switch remain unverified.
+At that checkpoint, this was not a release-ready build. Frame rates were noticeably low in menus and gameplay, and the initial loading icon briefly stalls before recovering. No crash was observed during the initial session; full-level completion, the Ruins transition and save/reload on Switch were not yet verified.
 
-The immediate focus is preserving this hardware baseline, completing the remaining validation requirements and following ReNUT's prescribed enhancement and optimization stages. The target remains stable 30 FPS at stock clocks; exact hardware FPS has not yet been measured. Switch controller mappings and shader preparation also need attention.
+The focus at that point was preserving this hardware baseline, completing the remaining validation requirements and following ReNUT's prescribed enhancement and optimization stages. The target remains stable 30 FPS at stock clocks; exact hardware FPS had not yet been measured. Switch controller mappings and shader preparation also needed attention.
 
 ## December 11, 2026 — Native Switch rendering and first playable Ryujinx build
 
@@ -20,7 +46,7 @@ A significant rendering defect affecting scene compositing was traced to incorre
 
 The subsequent shadow correction restored the CPU-visible packed-depth resolve at scaled resolutions, enabling visible shadows in Ryujinx. The corrected build became the baseline for the first physical Switch session.
 
-The performance target remains a stable 30 FPS at stock clocks. Actual hardware performance has not yet been measured, and dedicated optimization has not begun.
+The performance target remains a stable 30 FPS at stock clocks. At that checkpoint, actual hardware performance had not yet been measured, and dedicated optimization had not begun.
 
 ## December 11, 2026 — Windows foundation complete
 
