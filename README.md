@@ -1,4 +1,4 @@
-# SkylandersNX
+# SkylandersNX — Skylanders: Spyro's Adventure for Nintendo Switch
 
 Unofficial native Nintendo Switch port of the Xbox 360 version of *Skylanders: Spyro's Adventure*.
 
