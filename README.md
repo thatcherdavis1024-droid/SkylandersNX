@@ -28,6 +28,27 @@ Nine of eleven items in the current integration and optimization plan are closed
 
 This is a development milestone, not a public build or release announcement. No game files, binaries or private evidence are being distributed.
 
+## Latest Gameplay Footage
+
+### The Ruins — December 12, 2026
+
+Gameplay recorded on physical Nintendo Switch hardware
+using the new ReNUT-based port with PGO/LTO optimizations.
+
+This footage demonstrates successful progression beyond
+Shattered Island and playable gameplay in the Ruins.
+
+- Native ARM64 execution with deko3d rendering
+- Stock handheld clock speeds
+- Working lighting, shadows and audio
+- Successful chapter completion and save progression
+- PGO/LTO-optimized executable
+
+[Watch the Ruins gameplay demonstration](https://drive.google.com/file/d/1DegdWM-PFeBJnpUTak9LquvmMwGGk7En/view?usp=sharing)
+
+*Development footage. Performance optimization and broader
+campaign testing are ongoing.*
+
 ## December 11, 2026 — First playable Fresh ReNUT build on physical Switch
 
 At this initial checkpoint, the fresh native ARM64/deko3d build first ran on my Nintendo Switch. Opening cinematics, title menus, level selection and 3D gameplay with Spyro are working. Graphics look correct in the scenes I tested.
